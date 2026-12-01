@@ -278,7 +278,8 @@ Green Signal: 60 seconds
 
 #  CODE QUALITY ANALYSIS
 
-<img width="984" height="383" alt="image" src="https://github.com/user-attachments/assets/f7c8ff96-2a6d-4a4a-b85b-a9116780c0e5" />
+<img width="985" height="409" alt="image" src="https://github.com/user-attachments/assets/faba170d-c7a2-475f-ae5f-76de1dbc92e2" />
+
 
 # AI TOOLS COMAPRSION
 
