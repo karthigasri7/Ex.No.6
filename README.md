@@ -1,7 +1,7 @@
 # Ex.No.6 AI-Assisted Programming and Debugging
 
-# Date: 1 / 12/26
-# Register no. 212224040003
+# Date: 02/12/2026
+# Register no. 212225040175
 # Aim: Write and implement Python code that integrates with multiple AI tools to automate the task of interacting with APIs, comparing outputs, and generating actionable insights with Multiple AI Tools
 
 #AI Tools Required:
@@ -28,263 +28,299 @@ Deliverable
 Code quality analysis.
 
 
-# PROJECT TITLE
-Persona Pattern as a Programmer for AI-Based Smart Traffic Light Control
-
-# AIM 
-
-To use the Persona Pattern in prompt engineering to generate Python, C and Java programs for an automatic traffic light control system based on vehicle crowd density, using multiple AI tools, and evaluate the generated code based on quality, accuracy, debugging, optimisation and complexity.
-
-# PROBLEM STATEMENT
-
-Traditional traffic lights operate using fixed time intervals, regardless of the number of vehicles waiting at each road. This results in unnecessary waiting time, traffic congestion and fuel wastage.
-
-The proposed system automatically changes traffic signal timings according to the number of vehicles detected on each road. The road with higher vehicle density receives a longer green signal duration, while roads with lower density receive shorter durations.
-
-# SYSTEM REQUIREMENT
-
-Four-way traffic junction.
-
-
-
-Vehicle density detection using cameras or sensors.
-
-
-
-Python for vehicle detection and processing.
-
-
-
-C for microcontroller-based signal control.
-
-
-
-Java for traffic monitoring and control application.
-
-
-
-Automatic green, yellow and red signal switching.
-
-
-
-Minimum and maximum green signal timing.
-
-# PROMPT
-
-Act as a professional AI engineer, traffic management system developer and experienced programmer.
-
-I am developing an AI-based smart traffic light control system. The system should automatically change traffic signal timings according to the vehicle density on four different roads.
-
-Develop the application in Python, C and Java separately.
-
-Requirements:
-1. Accept vehicle counts from four roads.
-2. Identify which road has the highest vehicle density.
-3. Assign green signal priority to the road with the highest density.
-4. Allocate green signal duration according to vehicle count.
-5. Maintain minimum and maximum signal timing.
-6. Ensure that two conflicting roads never receive green signals simultaneously.
-7. Include input validation and emergency handling.
-8. Explain the algorithm, identify bugs, optimise the code, analyse time and space complexity, and generate unit test cases.
-
-# PYTHON CODE 
+## 1. Python Program
+Program: Student Marks Analysis using Python
 ```
-roads = {
-    "North": 0,
-    "South": 0,
-    "East": 0,
-    "West": 0
-}
+# Student Marks Analysis
 
-MIN_GREEN = 10
-MAX_GREEN = 60
+def calculate_result(marks):
+    total = sum(marks)
+    average = total / len(marks)
 
-for road in roads:
-    roads[road] = int(input(
-        f"Enter vehicle count for {road}: "
-    ))
+    if average >= 90:
+        grade = "A"
+    elif average >= 75:
+        grade = "B"
+    elif average >= 60:
+        grade = "C"
+    elif average >= 50:
+        grade = "D"
+    else:
+        grade = "F"
 
-if any(count < 0 for count in roads.values()):
-    print("Invalid vehicle count")
+    return total, average, grade
 
-else:
-    priority_road = max(roads, key=roads.get)
 
-    green_time = min(
-        MAX_GREEN,
-        max(MIN_GREEN, roads[priority_road] * 2)
-    )
+marks = [85, 90, 78, 88, 92]
 
-    print("Priority Road:", priority_road)
-    print("Green Signal:", green_time, "seconds")
-    print("Other roads: Red Signal")
+total, average, grade = calculate_result(marks)
+
+print("STUDENT MARKS ANALYSIS")
+print("----------------------")
+print("Marks:", marks)
+print("Total Marks:", total)
+print("Average:", round(average, 2))
+print("Grade:", grade)
 ```
+## output
 
-### OUTPUT 
+<img width="557" height="225" alt="image" src="https://github.com/user-attachments/assets/77a0538b-ddcb-464a-b097-ee314ef8b3b4" />
 
-Enter vehicle count for North: 40
-
-Enter vehicle count for South: 10
-
-Enter vehicle count for East: 20
-
-Enter vehicle count for West: 5
-
-Priority Road: North
-
-Green Signal: 60 seconds
-
-Other roads: Red Signal
-
-
-
-# JAVA CODE 
-```
-import java.util.Scanner;
-
-public class SmartTraffic {
-
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        String[] roads = {
-            "North", "South", "East", "West"
-        };
-
-        int[] vehicles = new int[4];
-
-        int max = -1;
-        int priority = 0;
-
-        for (int i = 0; i < 4; i++) {
-            System.out.print(
-                "Enter vehicles for " + roads[i] + ": "
-            );
-
-            vehicles[i] = sc.nextInt();
-
-            if (vehicles[i] < 0) {
-                System.out.println("Invalid input");
-                sc.close();
-                return;
-            }
-
-            if (vehicles[i] > max) {
-                max = vehicles[i];
-                priority = i;
-            }
-        }
-
-        int greenTime = Math.max(
-            10, Math.min(60, max * 2)
-        );
-
-        System.out.println(
-            "Priority Road: " + roads[priority]
-        );
-
-        System.out.println(
-            "Green Signal: " + greenTime + " seconds"
-        );
-
-        sc.close();
-    }
-}
-```
-
-### OUTPUT
-
-Enter vehicles for North: 10
-
-Enter vehicles for South: 15
-
-Enter vehicles for East: 60
-
-Enter vehicles for West: 20
-
-
-Priority Road: East
-
-Green Signal: 60 seconds
-
-
- # C CODE
+##  C Program
 ```
 #include <stdio.h>
 
-int main() {
-    int vehicles[4];
-    char *roads[] = {
-        "North", "South", "East", "West"
-    };
+int main()
+{
+    int marks[] = {85, 90, 78, 88, 92};
+    int total = 0;
+    float average;
+    int n = 5;
+    char grade;
 
-    int max = -1;
-    int priority = 0;
-    int greenTime;
-
-    for (int i = 0; i < 4; i++) {
-        printf("Enter vehicles for %s: ", roads[i]);
-
-        if (scanf("%d", &vehicles[i]) != 1 ||
-            vehicles[i] < 0) {
-            printf("Invalid input\n");
-            return 1;
-        }
-
-        if (vehicles[i] > max) {
-            max = vehicles[i];
-            priority = i;
-        }
+    for(int i = 0; i < n; i++)
+    {
+        total += marks[i];
     }
 
-    greenTime = max * 2;
+    average = (float)total / n;
 
-    if (greenTime < 10)
-        greenTime = 10;
+    if(average >= 90)
+        grade = 'A';
+    else if(average >= 75)
+        grade = 'B';
+    else if(average >= 60)
+        grade = 'C';
+    else if(average >= 50)
+        grade = 'D';
+    else
+        grade = 'F';
 
-    if (greenTime > 60)
-        greenTime = 60;
-
-    printf("Priority Road: %s\n", roads[priority]);
-    printf("Green Signal: %d seconds\n", greenTime);
+    printf("STUDENT MARKS ANALYSIS\n");
+    printf("----------------------\n");
+    printf("Total Marks: %d\n", total);
+    printf("Average: %.2f\n", average);
+    printf("Grade: %c\n", grade);
 
     return 0;
 }
 ```
+## output
 
-### OUTPUT 
+<img width="563" height="206" alt="image" src="https://github.com/user-attachments/assets/5018eee4-59df-4ea1-8e7e-bfcab91e4449" />
 
-Enter vehicles for North: 15
+## Java Program
 
-Enter vehicles for South: 50
+```
+public class StudentMarks {
 
-Enter vehicles for East: 20
+    public static void main(String[] args) {
 
-Enter vehicles for West: 10
+        int[] marks = {85, 90, 78, 88, 92};
+
+        int total = 0;
+
+        for(int i = 0; i < marks.length; i++) {
+            total += marks[i];
+        }
+
+        double average = (double) total / marks.length;
+
+        char grade;
+
+        if(average >= 90)
+            grade = 'A';
+        else if(average >= 75)
+            grade = 'B';
+        else if(average >= 60)
+            grade = 'C';
+        else if(average >= 50)
+            grade = 'D';
+        else
+            grade = 'F';
+
+        System.out.println("STUDENT MARKS ANALYSIS");
+        System.out.println("----------------------");
+        System.out.println("Total Marks: " + total);
+        System.out.printf("Average: %.2f%n", average);
+        System.out.println("Grade: " + grade);
+    }
+}
+```
+## output
+
+<img width="477" height="143" alt="image" src="https://github.com/user-attachments/assets/4d65a119-e816-45e7-87a2-55073918c12e" />
+
+##  Python Code for Comparing Multiple AI Tool Outputs
+
+The following program compares the results generated by three AI tools. The values below are sample outputs for demonstration, not live API responses.
+
+```
+# Comparing Multiple AI Tools
+
+ai_results = {
+    "ChatGPT": {
+        "total": 433,
+        "average": 86.6,
+        "grade": "B"
+    },
+
+    "Gemini": {
+        "total": 433,
+        "average": 86.6,
+        "grade": "B"
+    },
+
+    "Claude": {
+        "total": 433,
+        "average": 86.6,
+        "grade": "B"
+    }
+}
+
+print("AI TOOL OUTPUT COMPARISON")
+print("-------------------------")
+
+for tool, result in ai_results.items():
+    print("\nAI Tool:", tool)
+    print("Total:", result["total"])
+    print("Average:", result["average"])
+    print("Grade:", result["grade"])
+
+print("\nComparison Result:")
+
+values = list(ai_results.values())
+
+if all(x == values[0] for x in values):
+    print("All AI tools generated the same result.")
+else:
+    print("Different outputs detected.")
+```
+
+<img width="440" height="481" alt="image" src="https://github.com/user-attachments/assets/d99be33f-78a7-4877-8af7-86d6ae295208" />
+
+##  Bug Identification and Debugging
+
+Example of a bug:
+
+```
+marks = [85, 90, 78, 88, 92]
+
+total = sum(marks)
+average = total // len(marks)
+
+print("Average:", average)
+```
+## Incorrect Output
+
+<img width="276" height="46" alt="image" src="https://github.com/user-attachments/assets/25fb2491-e8e3-4ada-97b2-4bd69887016d" />
+
+Identified Bug: The // operator performs floor division and removes the decimal part.
+
+## Corrected Code:
+
+```
+average = total / len(marks)
+print("Average:", average)
+```
+
+<img width="155" height="26" alt="image" src="https://github.com/user-attachments/assets/5fec337c-4b18-4a94-a2f7-aaaf59029ca9" />
+
+## Code Optimization
+
+Optimized Python code using built-in functions:
+
+```
+def analyze_marks(marks):
+    if not marks:
+        return None
+
+    total = sum(marks)
+    average = total / len(marks)
+
+    grade = (
+        "A" if average >= 90 else
+        "B" if average >= 75 else
+        "C" if average >= 60 else
+        "D" if average >= 50 else "F"
+    )
+
+    return total, average, grade
 
 
-Priority Road: South
+result = analyze_marks([85, 90, 78, 88, 92])
 
-Green Signal: 60 seconds
+print("Optimized Result:", result)
+```
 
-### BUG IDENTIFICATION
+## output
 
-<img width="1097" height="611" alt="image" src="https://github.com/user-attachments/assets/bfc26cba-1cea-4b27-811b-2496c2eefc55" />
+<img width="400" height="45" alt="image" src="https://github.com/user-attachments/assets/ce6c48d5-bc76-4cfc-9ecf-0480f6f9612a" />
 
-# TESTING
+## Time Complexity Analysis
 
-<img width="955" height="375" alt="image" src="https://github.com/user-attachments/assets/ac172135-e899-44aa-9127-b8b7b41b0dc0" />
+<img width="751" height="245" alt="image" src="https://github.com/user-attachments/assets/4e5c1874-a6e0-4538-a084-5ccaea3b25cf" />
 
-#  CODE QUALITY ANALYSIS
+## Unit Testing
 
-<img width="985" height="409" alt="image" src="https://github.com/user-attachments/assets/faba170d-c7a2-475f-ae5f-76de1dbc92e2" />
+```
+import unittest
+
+def calculate_result(marks):
+    if not marks:
+        raise ValueError("Marks cannot be empty")
+
+    total = sum(marks)
+    average = total / len(marks)
+
+    if average >= 90:
+        grade = "A"
+    elif average >= 75:
+        grade = "B"
+    elif average >= 60:
+        grade = "C"
+    elif average >= 50:
+        grade = "D"
+    else:
+        grade = "F"
+
+    return total, average, grade
 
 
-# AI TOOLS COMAPRSION
+class TestStudentMarks(unittest.TestCase):
 
-<img width="1067" height="602" alt="image" src="https://github.com/user-attachments/assets/45624969-93ca-4407-aa69-45040d05e3ff" />
+    def test_total(self):
+        self.assertEqual(
+            calculate_result([85, 90, 78, 88, 92])[0], 433
+        )
 
+    def test_average(self):
+        self.assertEqual(
+            calculate_result([85, 90, 78, 88, 92])[1], 86.6
+        )
+
+    def test_grade(self):
+        self.assertEqual(
+            calculate_result([85, 90, 78, 88, 92])[2], "B"
+        )
+
+    def test_empty_marks(self):
+        with self.assertRaises(ValueError):
+            calculate_result([])
+
+
+unittest.main(argv=[''], exit=False)
+```
+
+<img width="828" height="122" alt="image" src="https://github.com/user-attachments/assets/1702e737-3f16-4aee-aae1-cfc4a44a9016" />
+
+## Comparison: Manual Coding vs AI-Assisted Coding
+
+<img width="817" height="310" alt="image" src="https://github.com/user-attachments/assets/6cd23ad3-b24b-4357-bee2-ac514a86656b" />
+
+## Code Quality Analysis
+
+<img width="886" height="336" alt="image" src="https://github.com/user-attachments/assets/bc28e98e-2569-445c-8373-7887eaec270c" />
 
 # CONCLUSION
 
